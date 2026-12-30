@@ -1,0 +1,8 @@
+{
+  "name": "Remix yclone-designs — Isometric Design Studio",
+  "description": "Isometric design portfolio and educational visual hierarchy lab by @yclone_designs (Isaac).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

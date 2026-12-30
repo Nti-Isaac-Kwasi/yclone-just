@@ -1,0 +1,1001 @@
+/* BLUEPRINT & LIGHT TABLE (Architectural Drafting) — Home page stylesheet
+   Palette: vellum #F5F6F2, blueprint slate #E6EBF3, ink #0E1A2B, royal blue #1F3FBF.
+   Sharp 0px corners, crisp millimeter drafting grids, zero filters/overlays over portraits or artwork. */
+
+/* ==========================================================================
+   1. HERO — THE ARCHITECTURAL LIGHT TABLE & T-SQUARE SLIDER
+   ========================================================================== */
+.hero-band {
+  position: relative;
+  border-bottom: 1.5px solid var(--ink);
+  overflow-x: clip;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(31, 63, 191, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 63, 191, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+.hero-band::before,
+.hero-band::after {
+  display: none !important;
+}
+
+/* Override global noise grain lightly on the hero so blueprint hairlines stay razor-sharp */
+body::before,
+body::after {
+  opacity: 0.035;
+}
+
+.bp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3.8vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.bp-sheet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* Architect's drawing sheet top bar */
+.bp-titlebar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.bp-titlebar > span {
+  padding: 0.55rem 0.8rem;
+  white-space: nowrap;
+}
+
+.bp-titlebar > span + span {
+  border-left: 1.5px solid var(--ink);
+}
+
+.bp-titlebar .bp-blue-cell {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+/* Interactive Light Table Canvas */
+.bp-table {
+  --pull: 1;
+  --hw: 118;
+  position: relative;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+/* Fine corner tick marks */
+.bp-corner {
+  position: absolute;
+  z-index: 6;
+  width: 14px;
+  height: 14px;
+  border-color: var(--paper);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.bp-corner.tl { top: 8px; left: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.bp-corner.tr { top: 8px; right: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.bp-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.bp-corner.br { bottom: 8px; right: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.bp-layer {
+  position: relative;
+  padding: clamp(1.75rem, 3.6vw, 2.85rem) clamp(1.25rem, 3vw, 2.35rem) clamp(1.5rem, 2.8vw, 2.1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 2.8vw, 2.15rem);
+  min-height: clamp(17.5rem, 34vw, 26.5rem);
+}
+
+/* Base wireframe tracing vellum layer */
+.bp-layer-vellum {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(31, 63, 191, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bp-headline {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" var(--hw, 118);
+  font-size: clamp(2.15rem, 5vw, 4.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+  max-width: 13ch;
+  transition: font-variation-settings 120ms linear;
+}
+
+.bp-layer-vellum .bp-headline {
+  color: rgba(31, 63, 191, 0.1);
+  -webkit-text-stroke: 1.25px rgba(31, 63, 191, 0.55);
+}
+
+/* Dimension line directly beneath headline */
+.bp-dim-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.9rem;
+}
+
+.bp-dim-line {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  opacity: 0.55;
+}
+
+.bp-dim-line::before,
+.bp-dim-line::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  width: 1px;
+  height: 8px;
+  background: currentColor;
+}
+
+.bp-dim-line::before { left: 0; }
+.bp-dim-line::after { right: 0; }
+
+.bp-layer-vellum .bp-dim-row {
+  color: var(--blue);
+  opacity: 0.65;
+}
+
+.bp-layer-blueprint .bp-dim-row {
+  color: var(--paper);
+  opacity: 0.78;
+}
+
+/* Wireframe placeholder slots on vellum side */
+.bp-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+  align-items: end;
+}
+
+.bp-proof-slot {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed rgba(31, 63, 191, 0.45);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(31, 63, 191, 0.04) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* Illuminated royal blue blueprint sheet revealed by T-square */
+.bp-layer-blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(to right, rgba(245, 246, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(245, 246, 242, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 242, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  color: var(--paper);
+  clip-path: inset(0 calc((1 - var(--pull)) * 100%) 0 0);
+  will-change: clip-path;
+}
+
+.bp-layer-blueprint .bp-headline {
+  color: var(--paper);
+}
+
+/* Pure unfiltered project cutouts revealed inside the blueprint sheet */
+.bp-proof-card {
+  display: block;
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0.3rem;
+  text-decoration: none;
+}
+
+.bp-proof-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--surface);
+}
+
+.bp-proof-card span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.25rem 0.45rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp-proof-card:hover span,
+.bp-proof-card:focus-visible span {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Draggable architectural T-Square bar */
+.bp-tsquare {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(var(--pull) * 100%);
+  width: 18px;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 7;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  touch-action: none;
+}
+
+.bp-tsquare::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(245, 246, 242, 0.72) 0 1px,
+    transparent 1px 10px
+  );
+  border-left: 2px solid var(--paper);
+}
+
+.bp-tsquare-knob {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 0.5rem 0.36rem;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bp-tsquare:hover .bp-tsquare-knob,
+.bp-tsquare.is-dragging .bp-tsquare-knob,
+.bp-tsquare:focus-visible .bp-tsquare-knob {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+.bp-helper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: -0.75rem;
+}
+
+.bp-helper-row strong {
+  color: var(--blue);
+}
+
+/* Intro copy & actions below the light table */
+.bp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.bp-hero-copy .lead {
+  font: 400 clamp(1.08rem, 1.45vw, 1.28rem)/1.6 var(--serif);
+  color: var(--ink);
+  max-width: 39rem;
+  margin: 0;
+}
+
+.bp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bp-hero-actions .btn {
+  min-height: 48px;
+  padding: 0.8rem 1.55rem;
+  border-width: 1.5px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bp-hero-actions .btn:not(.solid) {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.bp-hero-actions .btn:not(.solid):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero-meta {
+  margin: 0.25rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-meta span:not(:last-child)::after {
+  content: "/";
+  margin-left: 1.2rem;
+  color: var(--blue);
+}
+
+/* Right column: natural-colour portrait inside an architectural elevation frame */
+.bp-portrait-col {
+  margin: 0;
+  position: relative;
+}
+
+.bp-elev-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bp-elev-frame {
+  position: relative;
+  background: var(--surface);
+  border-inline: 1.5px solid var(--ink);
+  padding: 0.6rem;
+}
+
+/* Royal blue drafting corner mounts around the clean photo */
+.bp-mount {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--blue);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.bp-mount.tl { top: 4px; left: 4px; border-top-width: 3px; border-left-width: 3px; }
+.bp-mount.tr { top: 4px; right: 4px; border-top-width: 3px; border-right-width: 3px; }
+.bp-mount.bl { bottom: 4px; left: 4px; border-bottom-width: 3px; border-left-width: 3px; }
+.bp-mount.br { bottom: 4px; right: 4px; border-bottom-width: 3px; border-right-width: 3px; }
+
+.bp-elev-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 4.25;
+  object-fit: cover;
+  object-position: 50% 14%;
+  display: block;
+  /* Natural colour: zero filters, overlays, grain, or blend modes */
+}
+
+/* Mini architect title block under the portrait */
+.bp-spec-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+}
+
+.bp-spec-block > div {
+  padding: 0.65rem 0.75rem;
+}
+
+.bp-spec-block > div + div {
+  border-left: 1.5px solid var(--ink);
+}
+
+.bp-spec-block small {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.15rem;
+}
+
+.bp-spec-block b {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   2. PINNED BLUEPRINT SHEETS (SELECTED WORK)
+   ========================================================================== */
+.bp-work-band {
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(to right, rgba(31, 63, 191, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-block: clamp(3.25rem, 6.2vw, 5rem);
+  overflow-x: clip;
+}
+
+.bp-kicker {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.bp-work-band h2,
+.bp-services-band h2,
+.bp-about-band h2 {
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 114%;
+  font-variation-settings: "wdth" 114;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+
+.bp-rack-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.bp-nav-btn {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bp-nav-btn:hover,
+.bp-nav-btn:focus-visible {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+
+.bp-sheets-track {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue) rgba(14, 26, 43, 0.12);
+}
+
+.bp-sheets-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.bp-sheets-track::-webkit-scrollbar-track {
+  background: rgba(14, 26, 43, 0.1);
+}
+
+.bp-sheets-track::-webkit-scrollbar-thumb {
+  background: var(--blue);
+}
+
+.bp-sheet-card {
+  position: relative;
+  flex: 0 0 clamp(17rem, 31vw, 23.5rem);
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms var(--ease), border-color 180ms ease;
+}
+
+.bp-sheet-card:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: var(--blue);
+}
+
+.bp-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.bp-sheet-head span:first-child {
+  color: var(--blue);
+}
+
+.bp-sheet-shot {
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  padding: 0.75rem;
+  border-bottom: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bp-sheet-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bp-sheet-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  background: var(--surface);
+}
+
+.bp-sheet-foot > div {
+  padding: 0.8rem 0.9rem;
+}
+
+.bp-sheet-foot h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  margin-bottom: 0.2rem;
+}
+
+.bp-sheet-foot h3 a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.bp-sheet-foot h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bp-sheet-card:hover h3 a {
+  color: var(--blue);
+}
+
+.bp-sheet-foot .cat {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bp-sheet-yr {
+  border-left: 1.5px solid var(--ink);
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ==========================================================================
+   3. SERVICES AS ARCHITECTURAL SPEC PLATES
+   ========================================================================== */
+.bp-services-band {
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+  padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
+}
+
+.bp-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink);
+  border-left: 1.5px solid var(--ink);
+}
+
+.bp-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  overflow: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.bp-plate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1.5px solid var(--ink);
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(to right, rgba(31, 63, 191, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.bp-plate-schematic {
+  width: 36px;
+  height: 36px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 1.6;
+  margin-bottom: 1.25rem;
+  transition: stroke 220ms ease;
+}
+
+.bp-plate-body {
+  flex: 1;
+  padding: 1.6rem 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bp-plate-body h3 {
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 115%;
+  font-variation-settings: "wdth" 115;
+  font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+  line-height: 1.08;
+  color: var(--ink);
+  transition: color 220ms ease;
+}
+
+.bp-plate-body p {
+  font: 400 0.98rem/1.6 var(--serif);
+  color: var(--muted);
+  margin: 0;
+  transition: color 220ms ease;
+}
+
+.bp-plate-body .go {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  transition: color 220ms ease;
+}
+
+/* Illuminates into solid royal blue blueprint plate on hover / focus / tap */
+.bp-plate:hover,
+.bp-plate:focus-visible,
+.bp-plate.is-lit {
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(to right, rgba(245, 246, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 242, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bp-plate:hover .bp-plate-top,
+.bp-plate:focus-visible .bp-plate-top,
+.bp-plate.is-lit .bp-plate-top {
+  background: rgba(14, 26, 43, 0.25);
+  border-bottom-color: rgba(245, 246, 242, 0.3);
+  color: var(--paper);
+}
+
+.bp-plate:hover .bp-plate-schematic,
+.bp-plate:focus-visible .bp-plate-schematic,
+.bp-plate.is-lit .bp-plate-schematic {
+  stroke: var(--paper);
+}
+
+.bp-plate:hover .bp-plate-body h3,
+.bp-plate:focus-visible .bp-plate-body h3,
+.bp-plate.is-lit .bp-plate-body h3,
+.bp-plate:hover .bp-plate-body p,
+.bp-plate:focus-visible .bp-plate-body p,
+.bp-plate.is-lit .bp-plate-body p,
+.bp-plate:hover .bp-plate-body .go,
+.bp-plate:focus-visible .bp-plate-body .go,
+.bp-plate.is-lit .bp-plate-body .go {
+  color: var(--paper);
+}
+
+.bp-plate .go .i {
+  transition: transform 180ms var(--ease);
+}
+
+.bp-plate:hover .go .i,
+.bp-plate:focus-visible .go .i,
+.bp-plate.is-lit .go .i {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   4. STUDIO TITLE BLOCK (ABOUT)
+   ========================================================================== */
+.bp-about-band {
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(to right, rgba(31, 63, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 63, 191, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-block: clamp(3.25rem, 6.2vw, 5.25rem);
+}
+
+.bp-about-box {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+}
+
+.bp-about-left {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-right: 1.5px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.bp-about-left .bp-sheet-stamp {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.6rem;
+  background: var(--blue);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bp-about-right {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.bp-about-right .statement-copy {
+  font: 400 clamp(1.22rem, 2.2vw, 1.75rem)/1.42 var(--serif);
+  color: var(--ink);
+  max-width: 40rem;
+  margin: 0 0 1.1rem;
+}
+
+.bp-about-right .about-note {
+  font: 400 0.98rem/1.65 var(--sans);
+  color: var(--muted);
+  max-width: 38rem;
+  margin: 0 0 1.6rem;
+}
+
+/* Crisp blueprint ruler border at top of footer */
+.site-footer {
+  border-top: 10px solid var(--blue);
+  position: relative;
+}
+
+.site-footer .footer-cta h2 {
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 116%;
+  font-variation-settings: "wdth" 116;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 60rem) {
+  .bp-hero {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 1.5rem 2.75rem;
+  }
+
+  .bp-portrait-col {
+    max-width: 24rem;
+    width: 100%;
+  }
+
+  .bp-spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-about-box {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-about-left {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+}
+
+@media (max-width: 40rem) {
+  .bp-titlebar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bp-titlebar > span:nth-child(2) {
+    display: none;
+  }
+
+  .bp-layer {
+    padding: 1.4rem 1.05rem 1.25rem;
+    min-height: 15.5rem;
+  }
+
+  .bp-headline {
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+    max-width: 14ch;
+  }
+
+  .bp-proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bp-proof-strip > :nth-child(3) {
+    display: none;
+  }
+
+  .bp-hero-actions {
+    flex-direction: column;
+  }
+
+  .bp-hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-meta span:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-layer-blueprint {
+    clip-path: none !important;
+  }
+
+  .bp-tsquare {
+    display: none !important;
+  }
+
+  .bp-sheet-card,
+  .bp-plate {
+    transition: none !important;
+  }
+}

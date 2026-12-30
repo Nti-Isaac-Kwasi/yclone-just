@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yclone | Graphic Design Studio</title>
+  <meta name="description" content="Yclone is a graphic design studio by Nti Isaac Kwasi in Accra, Ghana, crafting brand identities, social media kits and print design for businesses and founders.">
+  <meta property="og:title" content="Yclone | Graphic Design Studio">
+  <meta property="og:description" content="Visual identities, social media kits and print design for businesses and founders.">
+  <meta property="og:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png">
+  <meta property="og:url" content="https://yclonecom-web.github.io/yclone-designs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yclone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yclonecom-web.github.io/yclone-designs/assets/images/meta-2.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="stylesheet" href="css/print-room.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var force = /[?&]loader\b/.test(location.search);
+        if (force || sessionStorage.getItem('yc_first_pull_seen') !== '1') {
+          d.classList.add('pr-loading');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html" aria-label="Yclone home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#0E1A2B"/>
+          <path d="M18 16l14 21 14-21M32 37v13" fill="none" stroke="#F5F6F2" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span>YCLONE</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" type="button">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="portfolio.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Journal</a></li>
+        </ul>
+        <a class="btn solid" href="contact.html">
+          Start a project
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: Architectural Light Table & T-Square Overlay -->
+    <div class="hero-band">
+      <div class="container">
+        <section class="bp-hero" aria-label="Introduction">
+          <div class="bp-sheet-col">
+            <div class="bp-titlebar">
+              <span>Yclone Studio · Accra, Ghana</span>
+              <span>DRG YC-001</span>
+              <span class="bp-blue-cell">Scale 1:1</span>
+            </div>
+
+            <div class="bp-table" id="bp-table">
+              <span class="bp-corner tl" aria-hidden="true"></span>
+              <span class="bp-corner tr" aria-hidden="true"></span>
+              <span class="bp-corner bl" aria-hidden="true"></span>
+              <span class="bp-corner br" aria-hidden="true"></span>
+
+              <!-- Vellum tracing wireframe underneath -->
+              <div class="bp-layer bp-layer-vellum" aria-hidden="true">
+                <div>
+                  <p class="bp-headline">Graphic design for businesses and founders.</p>
+                  <div class="bp-dim-row">
+                    <span>W 100%</span>
+                    <span class="bp-dim-line"></span>
+                    <span>Tracing sheet</span>
+                  </div>
+                </div>
+                <div class="bp-proof-strip">
+                  <div class="bp-proof-slot"></div>
+                  <div class="bp-proof-slot"></div>
+                  <div class="bp-proof-slot"></div>
+                </div>
+              </div>
+
+              <!-- Illuminated royal blue blueprint revealed by T-square -->
+              <div class="bp-layer bp-layer-blueprint">
+                <div>
+                  <h1 class="bp-headline">Graphic design for businesses and founders.</h1>
+                  <div class="bp-dim-row">
+                    <span>Elev. A</span>
+                    <span class="bp-dim-line"></span>
+                    <span>Lit blueprint</span>
+                  </div>
+                </div>
+                <div class="bp-proof-strip" id="bp-hero-proofs">
+                  <a class="bp-proof-card" href="portfolio.html" aria-label="View Nexus Tech">
+                    <img src="https://i.ibb.co/nqjD13dz/20250429-130954.jpg" alt="Nexus Tech preview" width="800" height="600" fetchpriority="high" decoding="async">
+                    <span>Nexus Tech</span>
+                  </a>
+                  <a class="bp-proof-card" href="portfolio.html" aria-label="View Vogue Cafe">
+                    <img src="https://i.ibb.co/CK8NktPS/Your-paragraph-text-20251013-142138-0000.png" alt="Vogue Cafe preview" width="800" height="600" fetchpriority="high" decoding="async">
+                    <span>Vogue Cafe</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Draggable T-Square straightedge bar -->
+              <div
+                class="bp-tsquare"
+                id="bp-tsquare"
+                role="slider"
+                tabindex="0"
+                aria-label="Slide T-square across blueprint"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+              >
+                <span class="bp-tsquare-knob" aria-hidden="true">Slide</span>
+              </div>
+            </div>
+
+            <div class="bp-helper-row">
+              <span><strong>&larr; &rarr;</strong> Drag T-square to compare wireframe &amp; blueprint</span>
+              <span>Rev. 01</span>
+            </div>
+
+            <div class="bp-hero-copy">
+              <p class="lead" data-text="home.hero_intro">A digital design studio crafting visual identities that cut through the noise. Specialized in high-impact typography and branding.</p>
+              <div class="bp-hero-actions">
+                <a class="btn solid" href="contact.html">
+                  Start a project
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn" href="portfolio.html">View work</a>
+              </div>
+              <p class="hero-meta">
+                <span>Brand identity</span>
+                <span>Social media kits</span>
+                <span>Logo design</span>
+                <span>Print &amp; packaging</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Natural-colour portrait inside an architectural elevation frame -->
+          <figure class="bp-portrait-col">
+            <div class="bp-elev-tag">
+              <span>Elev. 01</span>
+              <span>Portrait</span>
+            </div>
+            <div class="bp-elev-frame">
+              <span class="bp-mount tl" aria-hidden="true"></span>
+              <span class="bp-mount tr" aria-hidden="true"></span>
+              <span class="bp-mount bl" aria-hidden="true"></span>
+              <span class="bp-mount br" aria-hidden="true"></span>
+              <img id="hero-portrait" src="assets/images/designer2.png" alt="Nti Isaac Kwasi, graphic designer and founder of Yclone" width="1024" height="1024" fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="bp-spec-block">
+              <div>
+                <small>Drawn by</small>
+                <b>Nti Isaac Kwasi</b>
+              </div>
+              <div>
+                <small>Role</small>
+                <b>Founder &amp; Designer</b>
+              </div>
+            </figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
+
+    <!-- Pinned Blueprint Sheets (Selected Work) -->
+    <section class="bp-work-band" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="bp-kicker">Sheet 02 · Archive</span>
+            <h2 id="work-heading">Selected work</h2>
+            <p>Brand identities, social media graphics and print pieces drafted for clarity.</p>
+          </div>
+          <div class="bp-rack-controls">
+            <button type="button" class="bp-nav-btn" id="rack-prev" aria-label="Scroll sheets left">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="bp-nav-btn" id="rack-next" aria-label="Scroll sheets right">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a class="text-link" href="portfolio.html">
+              View all work
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <ul class="bp-sheets-track" id="work-grid">
+          <li class="bp-sheet-card">
+            <div class="bp-sheet-head">
+              <span>FIG. 01</span>
+              <span>1:1 PROOF</span>
+            </div>
+            <div class="bp-sheet-shot">
+              <img src="https://i.ibb.co/nqjD13dz/20250429-130954.jpg" alt="Nexus Tech preview" width="800" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="bp-sheet-foot">
+              <div>
+                <h3><a href="portfolio.html">Nexus Tech</a></h3>
+                <span class="cat">Brand Identity</span>
+              </div>
+              <span class="bp-sheet-yr">2024</span>
+            </div>
+          </li>
+          <li class="bp-sheet-card">
+            <div class="bp-sheet-head">
+              <span>FIG. 02</span>
+              <span>1:1 PROOF</span>
+            </div>
+            <div class="bp-sheet-shot">
+              <img src="https://i.ibb.co/CK8NktPS/Your-paragraph-text-20251013-142138-0000.png" alt="Vogue Cafe preview" width="800" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="bp-sheet-foot">
+              <div>
+                <h3><a href="portfolio.html">Vogue Cafe</a></h3>
+                <span class="cat">Social Media</span>
+              </div>
+              <span class="bp-sheet-yr">2023</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services as Drafting Spec Plates -->
+    <section class="bp-services-band" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="bp-kicker">Sheet 03 · Specifications</span>
+            <h2 id="services-heading">Services</h2>
+            <p>Focused design support across identity, digital campaigns and print.</p>
+          </div>
+          <a class="text-link" href="services.html">
+            See all services
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="bp-spec-grid">
+          <a class="bp-plate" href="services.html">
+            <div class="bp-plate-top">
+              <span>Spec 01</span>
+              <span>Identity</span>
+            </div>
+            <div class="bp-plate-body">
+              <svg class="bp-plate-schematic" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="4" y="4" width="20" height="20"/>
+                <rect x="16" y="16" width="20" height="20"/>
+                <line x1="4" y1="36" x2="36" y2="4" stroke-dasharray="2 3"/>
+              </svg>
+              <h3>Visual identity</h3>
+              <p>Logos, colour palettes, typography and guidelines that keep a brand consistent everywhere it appears.</p>
+              <span class="go">
+                Inspect spec
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="bp-plate" href="services.html">
+            <div class="bp-plate-top">
+              <span>Spec 02</span>
+              <span>Digital</span>
+            </div>
+            <div class="bp-plate-body">
+              <svg class="bp-plate-schematic" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="3" y="8" width="16" height="24"/>
+                <rect x="23" y="8" width="14" height="10"/>
+                <rect x="23" y="22" width="14" height="10"/>
+              </svg>
+              <h3>Social media kits</h3>
+              <p>Structured, legible graphics and banners for Instagram, Facebook, LinkedIn and digital campaigns.</p>
+              <span class="go">
+                Inspect spec
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="bp-plate" href="services.html">
+            <div class="bp-plate-top">
+              <span>Spec 03</span>
+              <span>Print</span>
+            </div>
+            <div class="bp-plate-body">
+              <svg class="bp-plate-schematic" viewBox="0 0 40 40" aria-hidden="true">
+                <polygon points="20,4 36,12 36,28 20,36 4,28 4,12"/>
+                <polyline points="4,12 20,20 36,12"/>
+                <line x1="20" y1="20" x2="20" y2="36"/>
+              </svg>
+              <h3>Print &amp; packaging</h3>
+              <p>Flyers, posters, labels and packaging delivered as organised, print-ready production files.</p>
+              <span class="go">
+                Inspect spec
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Title Block (About) -->
+    <section class="bp-about-band" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="bp-about-box">
+          <div class="bp-about-left">
+            <span class="bp-sheet-stamp">Sheet 04 · Notes</span>
+            <h2 id="about-heading">About Yclone</h2>
+          </div>
+          <div class="bp-about-right">
+            <p class="statement-copy" id="words">Design is where intention becomes visible. Every element must earn its place, and every layout should help your audience understand you clearly.</p>
+            <p class="about-note">Led by Nti Isaac Kwasi in Accra, Ghana, Yclone works with local and remote businesses on clear, reliable graphic design across brand identity, social media and print.</p>
+            <a class="text-link" href="about.html">
+              About Nti Isaac Kwasi
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <h2>Have a project in mind?</h2>
+          <p>Share your goals and timeline. Replies typically arrive within 24 hours.</p>
+        </div>
+        <a class="btn" href="contact.html">
+          Start a project
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h3>Studio</h3>
+          <a href="portfolio.html">Work</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="blog.html">Journal</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Elsewhere</h3>
+          <a href="https://www.instagram.com/yclone_designs" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/nti-isaac-aa5632368" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.facebook.com/profile.php?id=61571324127681" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.behance.net/ntiisaackwasi" target="_blank" rel="noopener">Behance</a>
+        </div>
+        <div>
+          <h3>Say hello</h3>
+          <a href="mailto:ntiisaackwasi30@gmail.com">ntiisaackwasi30@gmail.com</a>
+          <a href="https://wa.me/233505726505" target="_blank" rel="noopener">WhatsApp +233 50 572 6505</a>
+          <span>Accra, Ghana. Remote worldwide.</span>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>&copy; <span id="year">2026</span> Yclone by Nti Isaac Kwasi. All rights reserved.</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+  <script src="js/print-room.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script type="module" src="js/home.js"></script>
+  <script type="module" src="js/content.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Motion baseline: native cursor only. Custom caliper cursor, ink trail, scroll ruler and HUD intentionally removed. */
+.js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal.in,
+.js .reveal.active {
+  opacity: 1;
+  transform: none;
+}
